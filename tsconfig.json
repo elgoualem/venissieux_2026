@@ -20,3 +20,4 @@
     }
   },
   "include": ["index.tsx", "App.tsx", "constants.tsx", "types.ts", "pages/**/*.tsx"]
+}

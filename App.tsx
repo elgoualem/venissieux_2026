@@ -2,12 +2,7 @@ import React from 'react';
 import { BrowserRouter as Router, Routes, Route, Link, useLocation } from 'react-router-dom';
 import { Menu, X, Mail, MapPin } from 'lucide-react';
 import { NAV_LINKS } from './constants';
-import Home from './pages/Home';
-import Project from './pages/Project';
-import DemocracyMethod from './pages/DemocracyMethod';
-import About from './pages/About';
-import Involved from './pages/Involved';
-import Transparency from './pages/Transparency';
+import { Home, Project, DemocracyMethod, Transparency, About, Involved, Actualites, ArticlePage, Mentions } from './pages';
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
@@ -100,7 +95,7 @@ const Footer = () => (
         </div>
       </div>
       <div className="border-t border-slate-800 pt-8 text-center text-sm text-slate-500">
-        <p>© 2026 Ahmed Matar - Élections Municipales Vénissieux.</p>
+        <p>© 2026 Ahmed Matar - Élections Municipales Vénissieux. · <Link to="/mentions-legales" className="underline hover:text-orange-500">Mentions légales</Link></p>
       </div>
     </div>
   </footer>
@@ -119,6 +114,9 @@ const App: React.FC = () => {
             <Route path="/transparence" element={<Transparency />} />
             <Route path="/parcours" element={<About />} />
             <Route path="/agir" element={<Involved />} />
+            <Route path="/actualites" element={<Actualites />} />
+            <Route path="/actualites/:slug" element={<ArticlePage />} />
+            <Route path="/mentions-legales" element={<Mentions />} />
             <Route path="*" element={<Home />} />
           </Routes>
         </main>
